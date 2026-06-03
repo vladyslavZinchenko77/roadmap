@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { people, categoryLabels, type Category } from '@/lib/people'
 
 function initials(name: string) {
@@ -25,7 +26,7 @@ export default function Home() {
             key={c}
             type="button"
             onClick={() => setCategory(c)}
-            className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+            className={`cursor-pointer rounded-full px-5 py-2 text-sm font-medium transition-colors ${
               category === c
                 ? 'bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-white'
                 : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
@@ -38,14 +39,21 @@ export default function Home() {
 
       <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {list.map((p) => (
-          <li key={p.id} className="flex flex-col items-center text-center">
-            <div
-              className={`flex h-24 w-24 items-center justify-center rounded-full text-2xl font-semibold text-white shadow-md ring-2 ring-white dark:ring-zinc-900 ${p.color}`}
+          <li key={p.id}>
+            <Link
+              href={`/u/${p.id}`}
+              className="group flex flex-col items-center text-center outline-none"
             >
-              {initials(p.name)}
-            </div>
-            <div className="mt-3 text-sm font-medium text-zinc-900 dark:text-zinc-100">{p.name}</div>
-            <div className="text-xs text-zinc-500 dark:text-zinc-400">{p.role}</div>
+              <div
+                className={`flex h-24 w-24 items-center justify-center rounded-full text-2xl font-semibold text-white shadow-md ring-2 ring-white transition-transform group-hover:scale-105 group-focus-visible:ring-zinc-900 dark:ring-zinc-900 dark:group-focus-visible:ring-white ${p.color}`}
+              >
+                {initials(p.name)}
+              </div>
+              <div className="mt-3 text-sm font-medium text-zinc-900 group-hover:underline dark:text-zinc-100">
+                {p.name}
+              </div>
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">{p.role}</div>
+            </Link>
           </li>
         ))}
       </ul>
