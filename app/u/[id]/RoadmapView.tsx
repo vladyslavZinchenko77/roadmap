@@ -1,11 +1,17 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
 import type { Person } from '@/lib/people'
 import type { Stage, Summary } from '@/lib/roadmap'
 
+type Section = 'roadmap' | 'goals' | 'feedback'
 type View = 'stepper' | 'list'
+
+const SECTIONS: { value: Section; label: string }[] = [
+  { value: 'roadmap', label: 'Поточний роадмап' },
+  { value: 'goals', label: 'Цілі' },
+  { value: 'feedback', label: 'Фідбек' },
+]
 
 export function RoadmapView({
   person,
@@ -16,53 +22,83 @@ export function RoadmapView({
   stages: Stage[]
   summary: Summary
 }) {
+  const [section, setSection] = useState<Section>('roadmap')
   const [view, setView] = useState<View>('stepper')
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
-      <Link
-        href="/"
-        className="inline-flex items-center text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-      >
-        ← На головну
-      </Link>
+    <>
+      <PageHeader title={person.name} />
 
-      <header className="mt-6 mb-8 border-b border-zinc-200 pb-8 dark:border-zinc-800">
-        <h1 className="text-3xl font-semibold tracking-tight">{person.name}</h1>
-        <p className="mt-2 text-zinc-500 dark:text-zinc-400">
-          {person.role} · Bystrov Agency
-        </p>
-      </header>
-
-      <div className="mb-10 inline-flex rounded-full border border-zinc-200 bg-zinc-100 p-1 dark:border-zinc-800 dark:bg-zinc-900">
-        {(['stepper', 'list'] as const).map((v) => (
+      <nav className="tabs" role="tablist">
+        {SECTIONS.map((s) => (
           <button
-            key={v}
+            key={s.value}
             type="button"
-            onClick={() => setView(v)}
-            className={`cursor-pointer rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-              view === v
-                ? 'bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-white'
-                : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-            }`}
+            role="tab"
+            onClick={() => setSection(s.value)}
+            className={`tab${section === s.value ? ' is-active' : ''}`}
           >
-            {v === 'stepper' ? 'Степпер' : 'Списком'}
+            {s.label}
           </button>
         ))}
-      </div>
+      </nav>
 
-      {view === 'stepper' ? (
-        <StepperView stages={stages} summary={summary} />
-      ) : (
-        <ListView stages={stages} summary={summary} />
+      {section === 'roadmap' && (
+        <>
+          <div className="segmented" role="tablist">
+            {(['stepper', 'list'] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                role="tab"
+                onClick={() => setView(v)}
+                className={`segmented-button${view === v ? ' is-active' : ''}`}
+              >
+                {v === 'stepper' ? 'Степпер' : 'Списком'}
+              </button>
+            ))}
+          </div>
+
+          {view === 'stepper' ? (
+            <StepperView stages={stages} summary={summary} />
+          ) : (
+            <ListView stages={stages} summary={summary} />
+          )}
+        </>
       )}
-    </main>
+
+      {section === 'goals' && (
+        <div className="summary-intro">
+          <p>Цілі ще не задані.</p>
+        </div>
+      )}
+
+      {section === 'feedback' && (
+        <div className="summary-intro">
+          <p>Фідбек ще не заповнений.</p>
+        </div>
+      )}
+    </>
+  )
+}
+
+export function PageHeader({ title }: { title: string }) {
+  return (
+    <header className="page-header">
+      <div>
+        <h1 className="page-title">{title}</h1>
+        <div className="page-subtitle">
+          Roadmap <span className="brand">bystrov</span>
+          <span className="brand-tld">.agency</span>
+        </div>
+      </div>
+    </header>
   )
 }
 
 function ListView({ stages, summary }: { stages: Stage[]; summary: Summary }) {
   return (
-    <div className="space-y-12">
+    <div>
       {stages.map((s, i) => (
         <StageView key={i} stage={s} />
       ))}
@@ -78,54 +114,39 @@ function StepperView({ stages, summary }: { stages: Stage[]; summary: Summary })
 
   return (
     <div>
-      <div className="mb-8 flex flex-wrap items-center gap-2 sm:gap-3">
+      <div className="stepper-progress">
         {dots.map((label, i) => {
           const isActive = i === step
           const isDone = i < step
+          const cls = ['step-dot', isActive && 'is-active', isDone && 'is-done']
+            .filter(Boolean)
+            .join(' ')
           return (
-            <button
-              key={i}
-              type="button"
-              onClick={() => setStep(i)}
-              className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
-                isActive
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900'
-                  : isDone
-                    ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-200 dark:hover:bg-emerald-900/60'
-                    : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
-              }`}
-            >
+            <button key={i} type="button" onClick={() => setStep(i)} className={cls}>
               {label}
             </button>
           )
         })}
       </div>
 
-      <div>
-        {step < stages.length ? (
-          <StageView stage={stages[step]} />
-        ) : (
-          <SummaryView summary={summary} />
-        )}
-      </div>
+      {step < stages.length ? (
+        <StageView stage={stages[step]} />
+      ) : (
+        <SummaryView summary={summary} />
+      )}
 
-      <div className="mt-8 flex items-center justify-between">
+      <div className="stepper-nav">
         <button
           type="button"
           onClick={() => setStep((s) => Math.max(0, s - 1))}
           disabled={step === 0}
-          className="cursor-pointer rounded-full border border-zinc-200 bg-white px-5 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900"
         >
           ← Назад
         </button>
-        <span className="text-sm text-zinc-500 dark:text-zinc-400">
-          {step + 1} / {lastStep + 1}
-        </span>
         <button
           type="button"
           onClick={() => setStep((s) => Math.min(lastStep, s + 1))}
           disabled={step === lastStep}
-          className="cursor-pointer rounded-full bg-zinc-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
         >
           Далі →
         </button>
@@ -136,39 +157,34 @@ function StepperView({ stages, summary }: { stages: Stage[]; summary: Summary })
 
 function StageView({ stage }: { stage: Stage }) {
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 sm:p-8">
-      <header className="mb-6 border-b border-zinc-100 pb-5 dark:border-zinc-800">
-        <h2 className="text-xl font-semibold tracking-tight">{stage.title}</h2>
-        <div className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">{stage.dates}</div>
-        <div className="text-sm text-zinc-500 dark:text-zinc-400">{stage.sp}</div>
-        <div className="mt-3 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-          Стек: {stage.stack}
-        </div>
+    <section className="stage">
+      <header className="stage-header">
+        <h2 className="stage-title">{stage.title}</h2>
+        <div className="stage-meta">{stage.dates}</div>
+        <div className="stage-meta">{stage.sp}</div>
+        <div className="stack">Стек: {stage.stack}</div>
       </header>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        {stage.blocks.map((b, i) => (
-          <div key={i} className="rounded-lg bg-zinc-50 p-4 dark:bg-zinc-900">
-            <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
-              <span className="text-base">{b.icon}</span>
-              <span>{b.title}</span>
-            </div>
-            <ul className="list-disc space-y-1 pl-5 text-sm text-zinc-700 dark:text-zinc-300">
-              {b.items.map((item, j) => (
-                <li key={j}>{item}</li>
-              ))}
-            </ul>
+      {stage.blocks.map((b, i) => (
+        <div key={i} className="block">
+          <div className="block-title">
+            <span className="block-icon">{b.icon}</span>
+            {b.title}
           </div>
-        ))}
-      </div>
+          <ul>
+            {b.items.map((item, j) => (
+              <li key={j}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
 
       {stage.businessTasks.length > 0 && (
-        <div className="mt-6 rounded-lg border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950/30">
-          <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-amber-900 dark:text-amber-200">
-            <span>💼</span>
-            <span>Бізнес-задачі</span>
+        <div className="business-tasks">
+          <div className="business-tasks-title">
+            <span>💼</span>Бізнес-задачі
           </div>
-          <ul className="list-disc space-y-1 pl-5 text-sm text-amber-900/90 dark:text-amber-100/90">
+          <ul>
             {stage.businessTasks.map((t, i) => (
               <li key={i}>{t}</li>
             ))}
@@ -176,34 +192,27 @@ function StageView({ stage }: { stage: Stage }) {
         </div>
       )}
 
-      <div className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
-        🗂 Проєкти: {stage.projects}
-      </div>
+      <div className="projects">🗂 Проєкти: {stage.projects}</div>
     </section>
   )
 }
 
 function SummaryView({ summary }: { summary: Summary }) {
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-gradient-to-br from-sky-50 to-indigo-50 p-6 shadow-sm dark:border-zinc-800 dark:from-sky-950/40 dark:to-indigo-950/40 sm:p-8">
-      <header className="mb-6">
-        <h2 className="text-xl font-semibold tracking-tight">{summary.intro.title}</h2>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
-          {summary.intro.text}
-        </p>
-      </header>
+    <section>
+      <div className="summary-intro">
+        <h2>{summary.intro.title}</h2>
+        <p>{summary.intro.text}</p>
+      </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="summary-grid">
         {summary.cards.map((c, i) => (
-          <div
-            key={i}
-            className="rounded-lg bg-white/70 p-4 backdrop-blur dark:bg-zinc-900/70"
-          >
-            <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
-              <span className="text-base">{c.icon}</span>
-              <span>{c.title}</span>
+          <div key={i} className="summary-card">
+            <div className="summary-card-title">
+              <span className="summary-icon">{c.icon}</span>
+              {c.title}
             </div>
-            <ul className="list-disc space-y-1 pl-5 text-sm text-zinc-700 dark:text-zinc-300">
+            <ul>
               {c.items.map((item, j) => (
                 <li key={j}>{item}</li>
               ))}
@@ -212,12 +221,12 @@ function SummaryView({ summary }: { summary: Summary }) {
         ))}
       </div>
 
-      <div className="mt-6 rounded-lg bg-white/70 p-4 backdrop-blur dark:bg-zinc-900/70">
-        <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
-          <span>{summary.projects.icon}</span>
-          <span>{summary.projects.title}</span>
+      <div className="summary-projects">
+        <div className="summary-card-title">
+          <span className="summary-icon">{summary.projects.icon}</span>
+          {summary.projects.title}
         </div>
-        <p className="text-sm text-zinc-700 dark:text-zinc-300">{summary.projects.text}</p>
+        <p>{summary.projects.text}</p>
       </div>
     </section>
   )
