@@ -40,7 +40,7 @@ export function RoadmapView({
             key={v}
             type="button"
             onClick={() => setView(v)}
-            className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+            className={`cursor-pointer rounded-full px-5 py-2 text-sm font-medium transition-colors ${
               view === v
                 ? 'bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-white'
                 : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
@@ -87,7 +87,7 @@ function StepperView({ stages, summary }: { stages: Stage[]; summary: Summary })
               key={i}
               type="button"
               onClick={() => setStep(i)}
-              className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
+              className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
                 isActive
                   ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900'
                   : isDone
@@ -114,7 +114,7 @@ function StepperView({ stages, summary }: { stages: Stage[]; summary: Summary })
           type="button"
           onClick={() => setStep((s) => Math.max(0, s - 1))}
           disabled={step === 0}
-          className="rounded-full border border-zinc-200 bg-white px-5 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900"
+          className="cursor-pointer rounded-full border border-zinc-200 bg-white px-5 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900"
         >
           ← Назад
         </button>
@@ -125,7 +125,7 @@ function StepperView({ stages, summary }: { stages: Stage[]; summary: Summary })
           type="button"
           onClick={() => setStep((s) => Math.min(lastStep, s + 1))}
           disabled={step === lastStep}
-          className="rounded-full bg-zinc-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+          className="cursor-pointer rounded-full bg-zinc-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
         >
           Далі →
         </button>

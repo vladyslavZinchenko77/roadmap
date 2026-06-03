@@ -26,7 +26,7 @@ export default function Home() {
             key={c}
             type="button"
             onClick={() => setCategory(c)}
-            className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+            className={`cursor-pointer rounded-full px-5 py-2 text-sm font-medium transition-colors ${
               category === c
                 ? 'bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-white'
                 : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
