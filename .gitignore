@@ -1,0 +1,5 @@
+# Manual backups (replaced by git history)
+index.html.bak.*
+
+# macOS
+.DS_Store

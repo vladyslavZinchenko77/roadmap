@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmap — Vladyslav Zinchenko @Bystrov.agency</title>
+  <style>
+    /* ====================== ТЕМИ ====================== */
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #666666;
+      --text-soft: #444444;
+      --text-faint: #999999;
+      --border: #e5e5e5;
+      --border-soft: #ececec;
+      --border-dashed: #dddddd;
+      --border-strong: #999999;
+      --surface: #fafafa;
+      --surface-card: #ffffff;
+      --accent: #1a1a1a;
+      --accent-text: #ffffff;
+      --business-bg: #f7f9fb;
+      --business-accent: #6b8afd;
+      --business-text: #333333;
+      --done-bg: #e8f5e9;
+      --done-border: #a5d6a7;
+      --done-text: #2e7d32;
+    }
+    [data-theme="dark"] {
+      --bg: #15171a;
+      --text: #e8e8e8;
+      --text-muted: #9aa0a6;
+      --text-soft: #c2c6cc;
+      --text-faint: #6f757c;
+      --border: #2e3238;
+      --border-soft: #26292e;
+      --border-dashed: #34383f;
+      --border-strong: #555b63;
+      --surface: #1c1f23;
+      --surface-card: #22262b;
+      --accent: #f0f0f0;
+      --accent-text: #15171a;
+      --business-bg: #1a2230;
+      --business-accent: #6b8afd;
+      --business-text: #c8d0db;
+      --done-bg: #16301c;
+      --done-border: #2e7d32;
+      --done-text: #7fd68a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      color: var(--text);
+      background: var(--bg);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Header */
+    .page-header {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .page-title { font-size: 1.75rem; margin-bottom: 4px; }
+    .page-subtitle { color: var(--text-muted); font-size: 1rem; }
+    .brand {
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+    }
+    .brand-tld {
+      font-weight: 300;
+      color: var(--text-faint);
+      letter-spacing: -0.01em;
+      font-size: 1.05rem;
+    }
+
+    /* Header controls */
+    .header-controls {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-toggle, .lang-toggle {
+      height: 40px;
+      border: 1px solid var(--border);
+      background: var(--surface-card);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      line-height: 1;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s, background-color 0.2s, color 0.2s;
+    }
+    .theme-toggle { width: 40px; font-size: 1.1rem; }
+    .lang-toggle {
+      min-width: 48px;
+      padding: 0 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .theme-toggle:hover, .lang-toggle:hover { border-color: var(--border-strong); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      padding: 10px 16px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-family: inherit;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.is-active { color: var(--text); border-bottom-color: var(--text); font-weight: 600; }
+
+    /* Views */
+    .view { display: none; }
+    .view.is-active { display: block; }
+
+    /* Stage card */
+    .stage {
+      margin-bottom: 48px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .stage-header { margin-bottom: 16px; }
+    .stage-title { font-size: 1.25rem; margin-bottom: 8px; }
+    .stage-meta { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 4px; }
+    .stack { color: var(--text-soft); font-size: 0.9rem; margin-bottom: 16px; }
+    .block { margin-bottom: 0; }
+    .block + .block {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .block-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .block-icon { font-size: 1.1rem; line-height: 1; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    .projects {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-dashed);
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    .business-tasks {
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: var(--business-bg);
+      border-left: 3px solid var(--business-accent);
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+    .business-tasks-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .business-tasks ul { padding-left: 20px; }
+    .business-tasks li { margin-bottom: 4px; color: var(--business-text); }
+
+    /* Stepper */
+    .stepper-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 32px;
+      padding: 16px;
+      background: var(--surface);
+      border-radius: 8px;
+    }
+    .step-dot {
+      flex: 1;
+      padding: 8px 4px;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .step-dot:hover { border-color: var(--border-strong); }
+    .step-dot.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+    .step-dot.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: var(--done-text);
+    }
+    .stepper-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .stepper-nav button {
+      padding: 10px 20px;
+      border: 1px solid var(--border);
+      background: var(--surface-card);
+      color: var(--text);
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+    .stepper-nav button:hover:not(:disabled) { border-color: var(--text); }
+    .stepper-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .stepper-stage { display: none; }
+    .stepper-stage.is-active { display: block; }
+
+    /* Summary (Загальний досвід) */
+    .summary-intro {
+      padding: 24px;
+      margin-bottom: 32px;
+      background: var(--surface);
+      border-radius: 8px;
+    }
+    .summary-intro h2 { margin-bottom: 8px; }
+    .summary-intro p { color: var(--text-soft); }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .summary-card {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .summary-card-title {
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .summary-icon { font-size: 1.2rem; line-height: 1; }
+    .summary-projects {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+  </style>
+  <script>
+    // Застосовуємо тему до промальовки, щоб уникнути миготіння (FOUC)
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Vladyslav Zinchenko</h1>
+      <div class="page-subtitle">Roadmap <span class="brand">bystrov</span><span class="brand-tld">.agency</span></div>
+    </div>
+    <div class="header-controls">
+      <button class="lang-toggle" id="lang-toggle" type="button"></button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Перемкнути тему" title="Перемкнути тему"></button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-view="stepper" role="tab">Степпер</button>
+    <button class="tab" data-view="list" role="tab">Списком</button>
+  </nav>
+
+  <!-- ====================== VIEW: LIST ====================== -->
+  <div class="view" id="view-list"></div>
+
+  <!-- ====================== VIEW: STEPPER ====================== -->
+  <div class="view is-active" id="view-stepper">
+    <div class="stepper-progress" id="stepper-progress"></div>
+    <div class="stepper-stages" id="stepper-stages"></div>
+    <div class="stepper-nav">
+      <button id="stepper-prev">← Назад</button>
+      <button id="stepper-next">Далі →</button>
+    </div>
+  </div>
+
+  <script>
+    // ====================== ДАНІ (UK) ======================
+    const stagesUk = [
+      {
+        step: 'Beginner',
+        title: 'Етап 1: Shopify Intern · Beginner (парт-тайм)',
+        dates: '🗓 17 березня → 1 липня 2025',
+        sp: 'Тижневе навантаження: 20 SP',
+        stack: 'CSS · Liquid · Tailwind',
+        blocks: [
+          { icon: '🌿', title: 'Git', items: [
+            'Базові операції: commit, push, pull, branch, checkout, merge',
+            'Backfilling — по детальних інструкціях, спільно з Мішою на дзвінках',
+          ]},
+          { icon: '🎨', title: 'Робота з темами', items: [
+            'Сніппети: розробка з нуля, редагування, баг-фікси (прості)',
+            'Секції: редагування, баг-фікси (прості)',
+          ]},
+          { icon: '🤖', title: 'AI-інструменти', items: [
+            'ChatGPT (chat) · Claude (chat)',
+          ]},
+        ],
+        businessTasks: [
+          'Вивчав платформу Shopify та особливості Liquid',
+          'Входив у розробку: знайомство з робочими процесами агенції, кодовою базою та інструментами команди',
+          'Виконував перші реальні задачі під керівництвом ментора',
+        ],
+        projects: 'artrethought · draft-theme · sleepsharm · pipekit · kica-books · healthy&active',
+      },
+      {
+        step: '3+ місяці',
+        title: 'Етап 2: Junior Shopify Developer · Випробувальний період · 3+ місяців (фул-тайм)',
+        dates: '🗓 1 липня → 1 жовтня 2025',
+        sp: 'Тижневе навантаження: 35 SP',
+        stack: 'CSS · Liquid · Tailwind · JS',
+        blocks: [
+          { icon: '🌿', title: 'Git', items: [
+            'Базові операції: commit, push, pull, branch, checkout, merge',
+            'Вирішення конфліктів',
+            'Backfilling — по інструкціях самостійно, з одним внутрішнім репозиторієм',
+          ]},
+          { icon: '🎨', title: 'Робота з темами', items: [
+            'Сніппети: середньої складності',
+            'Секції: середньої складності',
+          ]},
+          { icon: '🤖', title: 'AI-інструменти', items: [
+            'ChatGPT (chat) · Claude (chat) · Gemini (chat) · GitHub Copilot · Codex (repo)',
+          ]},
+          { icon: '🔍', title: 'Rich Snippets / Schema', items: [
+            'Фікс невалідних схем та помилок',
+          ]},
+          { icon: '⚡', title: 'Core Web Vitals', items: [
+            'Accessibility: alt-теги, ARIA-мітки, color contrast, focus states',
+            'LCP: lazy loading зображень',
+            'CLS: width/height атрибути на img',
+          ]},
+          { icon: '💬', title: 'Комунікація', items: [
+            'Участь в daily мітінгах',
+            'Комунікація з менеджерами',
+            'Робота з роадмепом',
+          ]},
+        ],
+        businessTasks: [
+          'Покращення SEO-видимості магазинів через фікс невалідних schema → вища позиція в Google',
+          'Прискорення завантаження сторінок (LCP, CLS) → зменшення bounce rate',
+          'Поліпшення доступності (a11y) — охоплення ширшої аудиторії',
+        ],
+        projects: 'crockettcoffee · draft-theme · sleepsharm · extreame-retrains · healthy&active',
+      },
+      {
+        step: '6+ місяців',
+        title: 'Етап 3: Junior Shopify Developer · 6+ місяців',
+        dates: '🗓 1 жовтня 2025 → 1 січня 2026',
+        sp: 'Тижневе навантаження: 35 SP',
+        stack: 'CSS · Liquid · Tailwind · JS · Vite · Webpack · Gulp',
+        blocks: [
+          { icon: '🌿', title: 'Git', items: [
+            'commit, push, pull, branch, checkout, merge, cherry-pick, revert',
+            'Claude Review / GitHub Copilot',
+            'Вирішення конфліктів',
+            "Участь в код-рев'ю",
+            'Backfilling самостійно (без інструкцій): з внутрішнім репо, та з двома (зовнішній + внутрішній) — з Buddy і без',
+            'Сетап CI/CD Buddy — 2 рази',
+            'GitHub Insights / Network',
+          ]},
+          { icon: '🎨', title: 'Робота з темами', items: [
+            'Сніппети: різної складності',
+            "Секції: різної складності з використанням метафілдів та метаоб'єктів, каруселі, кастомізація сторонніх віджетів",
+          ]},
+          { icon: '🤖', title: 'AI-інструменти', items: [
+            'ChatGPT (chat) · Claude (chat) · Claude Code (Pro) · Cursor · GitHub Copilot · Codex (repo)',
+          ]},
+          { icon: '🔍', title: 'Rich Snippets / Schema', items: [
+            'Фікс невалідних схем та помилок',
+            'Імплементація відсутніх схем — всі види згідно з документацією Google Developers',
+          ]},
+          { icon: '🧩', title: 'Shopify Extensions', items: [
+            'Theme Extension: Load More',
+            'Theme Extension: Customer Portal (Recharge)',
+            'Checkout UI Extension: B2B Banner',
+            'Customer UI Extension: Discount Banner',
+          ]},
+          { icon: '⚡', title: 'Core Web Vitals', items: [
+            'Accessibility: alt-теги, ARIA-мітки, color contrast, focus states',
+            'LCP: lazy loading зображень',
+            'CLS: width/height атрибути на img',
+            'Performance: загальна оптимізація',
+          ]},
+          { icon: '💬', title: 'Комунікація', items: [
+            'Участь в daily мітінгах',
+            'Комунікація з менеджерами',
+            'Постановка та планування задач в ClickUp',
+            'Робота з роадмепом',
+          ]},
+        ],
+        businessTasks: [
+          'Customer Portal на Recharge — самообслуговування підписників, зменшення навантаження на саппорт та зниження churn',
+          'Load More у каталозі — спрощений перегляд товарів, зростання глибини сесії',
+          'B2B Banner у Checkout — комунікація з оптовими клієнтами, стимулювання повторних замовлень',
+          'Discount Banner у Customer Account — підштовхування до повторних покупок',
+          "Метаоб'єкти для контенту — мерчанти редагують секції самостійно, без розробника (економія часу команди)",
+          'Імплементація rich snippets → вища CTR з пошуку Google',
+          'Автоматизація деплою через CI/CD Buddy — швидші релізи, менше помилок у проді',
+        ],
+        projects: 'gotec · crockettcoffee · draft-theme · sleepsharm · extreame-retrains · healthy&active · hootir · moro · thewoolcompany · luckyreef',
+      },
+      {
+        step: '9+ місяців',
+        title: 'Етап 4: Junior Shopify Developer · 9+ місяців',
+        dates: '🗓 1 січня → 1 квітня 2026',
+        sp: 'Тижневе навантаження: 35 SP',
+        stack: 'CSS · Liquid · Tailwind · JS · Vite · Webpack · Gulp',
+        blocks: [
+          { icon: '🌿', title: 'Git', items: [
+            'commit, push, pull, branch, checkout, merge, cherry-pick, revert',
+            'Git Worktree',
+            'Claude Review / GitHub Copilot',
+            'Вирішення конфліктів',
+            "Участь в код-рев'ю",
+            'Backfilling самостійно (без інструкцій): з внутрішнім репо, та з двома (зовнішній + внутрішній) — з Buddy і без',
+            'GitHub Insights / Network',
+          ]},
+          { icon: '🎨', title: 'Робота з темами', items: [
+            'Сніппети: різної складності',
+            "Секції: різної складності з використанням метафілдів та метаоб'єктів, каруселі, кастомізація сторонніх віджетів",
+          ]},
+          { icon: '🤖', title: 'AI-інструменти', items: [
+            'ChatGPT (chat) · Claude (chat) · Claude Code (Max) · GitHub Copilot',
+          ]},
+          { icon: '🔍', title: 'Rich Snippets / Schema', items: [
+            'Фікс невалідних схем та помилок',
+            'Імплементація відсутніх схем — всі види згідно з документацією Google Developers',
+          ]},
+          { icon: '🧩', title: 'Shopify Extensions', items: [
+            'Theme Extension: Cart Drawer — 3-рівневий tier bar · віджет рекомендацій товарів · мультивалютність · зміна контенту залежно від геолокації',
+          ]},
+          { icon: '⚡', title: 'Core Web Vitals', items: [
+            'Accessibility: alt-теги, ARIA-мітки, color contrast, focus states',
+            'LCP: lazy loading зображень',
+            'CLS: width/height атрибути на img',
+            'Performance: загальна оптимізація',
+          ]},
+          { icon: '💬', title: 'Комунікація', items: [
+            'Участь в daily мітінгах',
+            'Комунікація з менеджерами',
+            'Постановка та планування задач в ClickUp',
+            'Робота з роадмепом',
+          ]},
+          { icon: '🔬', title: 'A/B тестування', items: [
+            'Підготовка коду теми та екстеншена / написання скриптів для A/B тестування в Intelligems',
+          ]},
+        ],
+        businessTasks: [
+          'Cart Drawer з 3-рівневим tier-баром — збільшення середнього чеку (AOV) через мотивацію «ще $X до знижки/безкоштовної доставки»',
+          'Віджет рекомендацій товарів у Cart Drawer — cross-sell для росту AOV',
+          'Мультивалютність — охоплення міжнародних покупців, ріст конверсії в нових ринках',
+          'Локалізація контенту за геолокацією — персоналізація під регіон для зростання конверсії',
+          'A/B тестування в Intelligems — дата-драйвен оптимізація конверсії, перевірка гіпотез',
+          'Самостійна постановка та планування задач у ClickUp — автономність, краща координація з менеджерами',
+        ],
+        projects: 'gotec · draft-theme · sleepsharm · extreame-retrains · healthy&active · hootir · moro · thewoolcompany · luckyreef · boyzsh · midstatecontainers · great-oral-health',
+      },
+      {
+        step: '1+ рік',
+        title: 'Етап 5: Shopify Developer · 1+ рік',
+        dates: '🗓 1 квітня 2026 → теперішній час',
+        sp: 'Тижневе навантаження: 50 SP',
+        stack: 'CSS · Liquid · Tailwind · JS · Vite · Webpack · Gulp',
+        blocks: [
+          { icon: '🌿', title: 'Git', items: [
+            'commit, push, pull, branch, checkout, merge, cherry-pick, revert',
+            'Git Worktree',
+            'Claude Review / GitHub Copilot',
+            'Вирішення конфліктів',
+            "Участь в код-рев'ю",
+            'Backfilling самостійно (без інструкцій): з внутрішнім репо, та з двома (зовнішній + внутрішній) — з Buddy і без',
+            'GitHub Insights / Network',
+          ]},
+          { icon: '🎨', title: 'Робота з темами', items: [
+            'Розробка теми з нуля',
+            'Сніппети: різної складності',
+            "Секції: різної складності з використанням метафілдів та метаоб'єктів, каруселі, кастомізація сторонніх віджетів",
+          ]},
+          { icon: '🤖', title: 'AI-інструменти', items: [
+            'ChatGPT (chat) · Claude (chat) · Claude Code (Max)',
+          ]},
+          { icon: '🔍', title: 'Rich Snippets / Schema', items: [
+            'Фікс невалідних схем та помилок',
+            'Імплементація відсутніх схем — всі види згідно з документацією Google Developers',
+          ]},
+          { icon: '🧩', title: 'Shopify Extensions', items: [
+            'Theme Extension: Cart Drawer — 3-рівневий tier bar · віджет рекомендацій товарів · мультивалютність · зміна контенту залежно від геолокації',
+            'Theme Extension: Bundle Customizer — кастомізація банерів',
+            'Theme Extension: ZIP-код за геолокацією · розрахунок маршруту · пошук найближчого стору (Geolocation API + Google Roads API)',
+            'Checkout UI Extension: 4 блоки + Gadget.app',
+          ]},
+          { icon: '⚡', title: 'Core Web Vitals', items: [
+            'Accessibility: alt-теги, ARIA-мітки, color contrast, focus states',
+            'LCP: lazy loading зображень',
+            'CLS: width/height атрибути на img',
+            'Performance: загальна оптимізація',
+          ]},
+          { icon: '💬', title: 'Комунікація', items: [
+            'Участь в daily мітінгах',
+            'Комунікація з менеджерами',
+            'Постановка та планування задач в ClickUp',
+            'Робота з роадмепом',
+          ]},
+          { icon: '🔬', title: 'A/B тестування', items: [
+            'Підготовка коду теми та екстеншена / написання скриптів для A/B тестування в Intelligems',
+          ]},
+          { icon: '🧪', title: 'Тестування', items: [
+            'E2E тести',
+            'Unit тести',
+          ]},
+        ],
+        businessTasks: [
+          'Запуск нових магазинів під ключ — розробка тем з нуля',
+          'Bundle Customizer — збільшення середнього чеку (AOV) через бандли товарів',
+          'Геолокаційні фічі (ZIP, найближчий стор, маршрути) — конвертація онлайн-трафіку в офлайн-візити, критично для retail-бізнесу',
+          'Checkout UI Extension + Gadget.app — кастомні фічі у чекауті для росту конверсії',
+          'Запуск B2B-каналу для great-oral-health — новий канал продажу з вищим AOV',
+          'Покриття Unit та E2E тестами — стабільність продакшна, менше hotfix-ів та регресій',
+        ],
+        projects: 'flexillect · gotec · draft-theme · sleepsharm · extreame-retrains · healthy&active · hootir · moro · thewoolcompany · luckyreef · boyzsh · midstatecontainers · great-oral-health · great-oral-health (B2B)',
+      },
+    ];
+
+    const summaryUk = {
+      step: 'Загальний досвід',
+      intro: {
+        title: 'Загальний досвід',
+        text: 'Підсумок професійних компетенцій та інструментів — згруповано за напрямками роботи.',
+      },
+      cards: [
+        { icon: '🛠', title: 'Стек', items: [
+          'CSS', 'Liquid', 'Tailwind', 'JavaScript', 'TypeScript',
+          'React', 'Next.js', 'Vite', 'Webpack', 'Gulp',
+        ]},
+        { icon: '🌿', title: 'Git', items: [
+          'commit, push, pull, branch, checkout, merge, cherry-pick, revert',
+          'Git Worktree',
+          'Вирішення конфліктів',
+          "Участь в код-рев'ю (Claude Review / GitHub Copilot)",
+          'Backfilling самостійно: внутрішній репо + двосторонній (зовнішній + внутрішній), з Buddy і без',
+          'Сетап CI/CD Buddy',
+          'GitHub Insights / Network',
+        ]},
+        { icon: '🎨', title: 'Робота з темами', items: [
+          'Розробка теми з нуля',
+          'Сніппети різної складності',
+          "Секції різної складності з метафілдами та метаоб'єктами",
+          'Каруселі',
+          'Кастомізація сторонніх віджетів',
+        ]},
+        { icon: '🧩', title: 'Shopify Extensions', items: [
+          'Theme Extension: Load More',
+          'Theme Extension: Customer Portal (Recharge)',
+          'Theme Extension: Cart Drawer — tier bar, рекомендації, мультивалютність, геолокація',
+          'Theme Extension: Bundle Customizer',
+          'Theme Extension: ZIP по геолокації + Google Roads API',
+          'Checkout UI Extension: B2B Banner · 4 блоки + Gadget.app',
+          'Customer UI Extension: Discount Banner',
+        ]},
+        { icon: '🤖', title: 'AI-інструменти', items: [
+          'ChatGPT (chat)', 'Claude (chat)', 'Claude Code (Max)',
+          'Gemini (chat)', 'Cursor', 'GitHub Copilot', 'Codex (repo)',
+        ]},
+        { icon: '🔍', title: 'Rich Snippets / Schema', items: [
+          'Фікс невалідних схем та помилок',
+          'Імплементація відсутніх схем — всі види згідно з документацією Google Developers',
+        ]},
+        { icon: '⚡', title: 'Core Web Vitals', items: [
+          'Accessibility: alt-теги, ARIA-мітки, color contrast, focus states',
+          'LCP: lazy loading зображень',
+          'CLS: width/height атрибути на img',
+          'Performance: загальна оптимізація',
+        ]},
+        { icon: '🧪', title: 'Тестування', items: [
+          'E2E тести',
+          'Unit тести',
+          'A/B тестування в Intelligems — підготовка коду теми та екстеншена, скрипти',
+        ]},
+        { icon: '💬', title: 'Комунікація', items: [
+          'Участь в daily мітінгах',
+          'Комунікація з менеджерами',
+          'Постановка та планування задач в ClickUp',
+          'Робота з роадмепом',
+        ]},
+      ],
+      projects: {
+        icon: '🗂',
+        title: 'Проєкти над якими працював',
+        text: 'artrethought · draft-theme · sleepsharm · pipekit · kica-books · healthy&active · crockettcoffee · extreame-retrains · gotec · hootir · moro · thewoolcompany · luckyreef · boyzsh · midstatecontainers · great-oral-health · great-oral-health (B2B) · flexillect',
+      },
+    };
+
+    // ====================== ДАНІ (EN) ======================
+    const stagesEn = [
+      {
+        step: 'Beginner',
+        title: 'Stage 1: Shopify Intern · Beginner (part-time)',
+        dates: '🗓 March 17 → July 1, 2025',
+        sp: 'Weekly load: 20 SP',
+        stack: 'CSS · Liquid · Tailwind',
+        blocks: [
+          { icon: '🌿', title: 'Git', items: [
+            'Basic operations: commit, push, pull, branch, checkout, merge',
+            'Backfilling — following detailed instructions, together with Misha on calls',
+          ]},
+          { icon: '🎨', title: 'Theme development', items: [
+            'Snippets: building from scratch, editing, bug fixes (simple)',
+            'Sections: editing, bug fixes (simple)',
+          ]},
+          { icon: '🤖', title: 'AI tools', items: [
+            'ChatGPT (chat) · Claude (chat)',
+          ]},
+        ],
+        businessTasks: [
+          'Studied the Shopify platform and the specifics of Liquid',
+          "Onboarding into development: getting familiar with the agency's workflows, codebase and team tools",
+          "Completed first real tasks under a mentor's guidance",
+        ],
+        projects: 'artrethought · draft-theme · sleepsharm · pipekit · kica-books · healthy&active',
+      },
+      {
+        step: '3+ months',
+        title: 'Stage 2: Junior Shopify Developer · Probation period · 3+ months (full-time)',
+        dates: '🗓 July 1 → October 1, 2025',
+        sp: 'Weekly load: 35 SP',
+        stack: 'CSS · Liquid · Tailwind · JS',
+        blocks: [
+          { icon: '🌿', title: 'Git', items: [
+            'Basic operations: commit, push, pull, branch, checkout, merge',
+            'Resolving conflicts',
+            'Backfilling — independently following instructions, with one internal repository',
+          ]},
+          { icon: '🎨', title: 'Theme development', items: [
+            'Snippets: medium complexity',
+            'Sections: medium complexity',
+          ]},
+          { icon: '🤖', title: 'AI tools', items: [
+            'ChatGPT (chat) · Claude (chat) · Gemini (chat) · GitHub Copilot · Codex (repo)',
+          ]},
+          { icon: '🔍', title: 'Rich Snippets / Schema', items: [
+            'Fixing invalid schemas and errors',
+          ]},
+          { icon: '⚡', title: 'Core Web Vitals', items: [
+            'Accessibility: alt tags, ARIA labels, color contrast, focus states',
+            'LCP: lazy loading images',
+            'CLS: width/height attributes on img',
+          ]},
+          { icon: '💬', title: 'Communication', items: [
+            'Participating in daily meetings',
+            'Communicating with managers',
+            'Working with the roadmap',
+          ]},
+        ],
+        businessTasks: [
+          "Improved stores' SEO visibility by fixing invalid schema → higher Google ranking",
+          'Faster page loads (LCP, CLS) → reduced bounce rate',
+          'Better accessibility (a11y) — reaching a wider audience',
+        ],
+        projects: 'crockettcoffee · draft-theme · sleepsharm · extreame-retrains · healthy&active',
+      },
+      {
+        step: '6+ months',
+        title: 'Stage 3: Junior Shopify Developer · 6+ months',
+        dates: '🗓 October 1, 2025 → January 1, 2026',
+        sp: 'Weekly load: 35 SP',
+        stack: 'CSS · Liquid · Tailwind · JS · Vite · Webpack · Gulp',
+        blocks: [
+          { icon: '🌿', title: 'Git', items: [
+            'commit, push, pull, branch, checkout, merge, cherry-pick, revert',
+            'Claude Review / GitHub Copilot',
+            'Resolving conflicts',
+            'Participating in code review',
+            'Backfilling independently (no instructions): with an internal repo, and with two (external + internal) — with and without Buddy',
+            'CI/CD Buddy setup — twice',
+            'GitHub Insights / Network',
+          ]},
+          { icon: '🎨', title: 'Theme development', items: [
+            'Snippets: varying complexity',
+            'Sections: varying complexity using metafields and metaobjects, carousels, customization of third-party widgets',
+          ]},
+          { icon: '🤖', title: 'AI tools', items: [
+            'ChatGPT (chat) · Claude (chat) · Claude Code (Pro) · Cursor · GitHub Copilot · Codex (repo)',
+          ]},
+          { icon: '🔍', title: 'Rich Snippets / Schema', items: [
+            'Fixing invalid schemas and errors',
+            'Implementing missing schemas — all types per Google Developers documentation',
+          ]},
+          { icon: '🧩', title: 'Shopify Extensions', items: [
+            'Theme Extension: Load More',
+            'Theme Extension: Customer Portal (Recharge)',
+            'Checkout UI Extension: B2B Banner',
+            'Customer UI Extension: Discount Banner',
+          ]},
+          { icon: '⚡', title: 'Core Web Vitals', items: [
+            'Accessibility: alt tags, ARIA labels, color contrast, focus states',
+            'LCP: lazy loading images',
+            'CLS: width/height attributes on img',
+            'Performance: general optimization',
+          ]},
+          { icon: '💬', title: 'Communication', items: [
+            'Participating in daily meetings',
+            'Communicating with managers',
+            'Creating and planning tasks in ClickUp',
+            'Working with the roadmap',
+          ]},
+        ],
+        businessTasks: [
+          'Customer Portal on Recharge — subscriber self-service, reduced support load and lower churn',
+          'Load More in the catalog — easier product browsing, increased session depth',
+          'B2B Banner in Checkout — communication with wholesale clients, encouraging repeat orders',
+          'Discount Banner in Customer Account — nudging customers toward repeat purchases',
+          "Metaobjects for content — merchants edit sections themselves, without a developer (saving the team's time)",
+          'Rich snippets implementation → higher CTR from Google search',
+          'Deploy automation via CI/CD Buddy — faster releases, fewer production errors',
+        ],
+        projects: 'gotec · crockettcoffee · draft-theme · sleepsharm · extreame-retrains · healthy&active · hootir · moro · thewoolcompany · luckyreef',
+      },
+      {
+        step: '9+ months',
+        title: 'Stage 4: Junior Shopify Developer · 9+ months',
+        dates: '🗓 January 1 → April 1, 2026',
+        sp: 'Weekly load: 35 SP',
+        stack: 'CSS · Liquid · Tailwind · JS · Vite · Webpack · Gulp',
+        blocks: [
+          { icon: '🌿', title: 'Git', items: [
+            'commit, push, pull, branch, checkout, merge, cherry-pick, revert',
+            'Git Worktree',
+            'Claude Review / GitHub Copilot',
+            'Resolving conflicts',
+            'Participating in code review',
+            'Backfilling independently (no instructions): with an internal repo, and with two (external + internal) — with and without Buddy',
+            'GitHub Insights / Network',
+          ]},
+          { icon: '🎨', title: 'Theme development', items: [
+            'Snippets: varying complexity',
+            'Sections: varying complexity using metafields and metaobjects, carousels, customization of third-party widgets',
+          ]},
+          { icon: '🤖', title: 'AI tools', items: [
+            'ChatGPT (chat) · Claude (chat) · Claude Code (Max) · GitHub Copilot',
+          ]},
+          { icon: '🔍', title: 'Rich Snippets / Schema', items: [
+            'Fixing invalid schemas and errors',
+            'Implementing missing schemas — all types per Google Developers documentation',
+          ]},
+          { icon: '🧩', title: 'Shopify Extensions', items: [
+            'Theme Extension: Cart Drawer — 3-tier tier bar · product recommendations widget · multi-currency · content changes based on geolocation',
+          ]},
+          { icon: '⚡', title: 'Core Web Vitals', items: [
+            'Accessibility: alt tags, ARIA labels, color contrast, focus states',
+            'LCP: lazy loading images',
+            'CLS: width/height attributes on img',
+            'Performance: general optimization',
+          ]},
+          { icon: '💬', title: 'Communication', items: [
+            'Participating in daily meetings',
+            'Communicating with managers',
+            'Creating and planning tasks in ClickUp',
+            'Working with the roadmap',
+          ]},
+          { icon: '🔬', title: 'A/B testing', items: [
+            'Preparing theme and extension code / writing scripts for A/B testing in Intelligems',
+          ]},
+        ],
+        businessTasks: [
+          'Cart Drawer with a 3-tier tier bar — higher average order value (AOV) via the "$X more to a discount/free shipping" incentive',
+          'Product recommendations widget in Cart Drawer — cross-sell to grow AOV',
+          'Multi-currency — reaching international shoppers, higher conversion in new markets',
+          'Geolocation-based content localization — region personalization to boost conversion',
+          'A/B testing in Intelligems — data-driven conversion optimization, hypothesis validation',
+          'Independently creating and planning tasks in ClickUp — autonomy, better coordination with managers',
+        ],
+        projects: 'gotec · draft-theme · sleepsharm · extreame-retrains · healthy&active · hootir · moro · thewoolcompany · luckyreef · boyzsh · midstatecontainers · great-oral-health',
+      },
+      {
+        step: '1+ year',
+        title: 'Stage 5: Shopify Developer · 1+ year',
+        dates: '🗓 April 1, 2026 → present',
+        sp: 'Weekly load: 50 SP',
+        stack: 'CSS · Liquid · Tailwind · JS · Vite · Webpack · Gulp',
+        blocks: [
+          { icon: '🌿', title: 'Git', items: [
+            'commit, push, pull, branch, checkout, merge, cherry-pick, revert',
+            'Git Worktree',
+            'Claude Review / GitHub Copilot',
+            'Resolving conflicts',
+            'Participating in code review',
+            'Backfilling independently (no instructions): with an internal repo, and with two (external + internal) — with and without Buddy',
+            'GitHub Insights / Network',
+          ]},
+          { icon: '🎨', title: 'Theme development', items: [
+            'Building a theme from scratch',
+            'Snippets: varying complexity',
+            'Sections: varying complexity using metafields and metaobjects, carousels, customization of third-party widgets',
+          ]},
+          { icon: '🤖', title: 'AI tools', items: [
+            'ChatGPT (chat) · Claude (chat) · Claude Code (Max)',
+          ]},
+          { icon: '🔍', title: 'Rich Snippets / Schema', items: [
+            'Fixing invalid schemas and errors',
+            'Implementing missing schemas — all types per Google Developers documentation',
+          ]},
+          { icon: '🧩', title: 'Shopify Extensions', items: [
+            'Theme Extension: Cart Drawer — 3-tier tier bar · product recommendations widget · multi-currency · content changes based on geolocation',
+            'Theme Extension: Bundle Customizer — banner customization',
+            'Theme Extension: ZIP code by geolocation · route calculation · nearest store search (Geolocation API + Google Roads API)',
+            'Checkout UI Extension: 4 blocks + Gadget.app',
+          ]},
+          { icon: '⚡', title: 'Core Web Vitals', items: [
+            'Accessibility: alt tags, ARIA labels, color contrast, focus states',
+            'LCP: lazy loading images',
+            'CLS: width/height attributes on img',
+            'Performance: general optimization',
+          ]},
+          { icon: '💬', title: 'Communication', items: [
+            'Participating in daily meetings',
+            'Communicating with managers',
+            'Creating and planning tasks in ClickUp',
+            'Working with the roadmap',
+          ]},
+          { icon: '🔬', title: 'A/B testing', items: [
+            'Preparing theme and extension code / writing scripts for A/B testing in Intelligems',
+          ]},
+          { icon: '🧪', title: 'Testing', items: [
+            'E2E tests',
+            'Unit tests',
+          ]},
+        ],
+        businessTasks: [
+          'Turnkey new store launches — building themes from scratch',
+          'Bundle Customizer — higher average order value (AOV) through product bundles',
+          'Geolocation features (ZIP, nearest store, routes) — converting online traffic into offline visits, critical for retail businesses',
+          'Checkout UI Extension + Gadget.app — custom checkout features to grow conversion',
+          'B2B channel launch for great-oral-health — a new sales channel with higher AOV',
+          'Unit and E2E test coverage — production stability, fewer hotfixes and regressions',
+        ],
+        projects: 'flexillect · gotec · draft-theme · sleepsharm · extreame-retrains · healthy&active · hootir · moro · thewoolcompany · luckyreef · boyzsh · midstatecontainers · great-oral-health · great-oral-health (B2B)',
+      },
+    ];
+
+    const summaryEn = {
+      step: 'Overview',
+      intro: {
+        title: 'Overview',
+        text: 'A summary of professional skills and tools — grouped by area of work.',
+      },
+      cards: [
+        { icon: '🛠', title: 'Stack', items: [
+          'CSS', 'Liquid', 'Tailwind', 'JavaScript', 'TypeScript',
+          'React', 'Next.js', 'Vite', 'Webpack', 'Gulp',
+        ]},
+        { icon: '🌿', title: 'Git', items: [
+          'commit, push, pull, branch, checkout, merge, cherry-pick, revert',
+          'Git Worktree',
+          'Resolving conflicts',
+          'Participating in code review (Claude Review / GitHub Copilot)',
+          'Backfilling independently: internal repo + two-way (external + internal), with and without Buddy',
+          'CI/CD Buddy setup',
+          'GitHub Insights / Network',
+        ]},
+        { icon: '🎨', title: 'Theme development', items: [
+          'Building a theme from scratch',
+          'Snippets of varying complexity',
+          'Sections of varying complexity with metafields and metaobjects',
+          'Carousels',
+          'Customization of third-party widgets',
+        ]},
+        { icon: '🧩', title: 'Shopify Extensions', items: [
+          'Theme Extension: Load More',
+          'Theme Extension: Customer Portal (Recharge)',
+          'Theme Extension: Cart Drawer — tier bar, recommendations, multi-currency, geolocation',
+          'Theme Extension: Bundle Customizer',
+          'Theme Extension: ZIP by geolocation + Google Roads API',
+          'Checkout UI Extension: B2B Banner · 4 blocks + Gadget.app',
+          'Customer UI Extension: Discount Banner',
+        ]},
+        { icon: '🤖', title: 'AI tools', items: [
+          'ChatGPT (chat)', 'Claude (chat)', 'Claude Code (Max)',
+          'Gemini (chat)', 'Cursor', 'GitHub Copilot', 'Codex (repo)',
+        ]},
+        { icon: '🔍', title: 'Rich Snippets / Schema', items: [
+          'Fixing invalid schemas and errors',
+          'Implementing missing schemas — all types per Google Developers documentation',
+        ]},
+        { icon: '⚡', title: 'Core Web Vitals', items: [
+          'Accessibility: alt tags, ARIA labels, color contrast, focus states',
+          'LCP: lazy loading images',
+          'CLS: width/height attributes on img',
+          'Performance: general optimization',
+        ]},
+        { icon: '🧪', title: 'Testing', items: [
+          'E2E tests',
+          'Unit tests',
+          'A/B testing in Intelligems — preparing theme and extension code, scripts',
+        ]},
+        { icon: '💬', title: 'Communication', items: [
+          'Participating in daily meetings',
+          'Communicating with managers',
+          'Creating and planning tasks in ClickUp',
+          'Working with the roadmap',
+        ]},
+      ],
+      projects: {
+        icon: '🗂',
+        title: 'Projects I worked on',
+        text: 'artrethought · draft-theme · sleepsharm · pipekit · kica-books · healthy&active · crockettcoffee · extreame-retrains · gotec · hootir · moro · thewoolcompany · luckyreef · boyzsh · midstatecontainers · great-oral-health · great-oral-health (B2B) · flexillect',
+      },
+    };
+
+    // ====================== UI-ПІДПИСИ ======================
+    const ui = {
+      uk: { stepper: 'Степпер', list: 'Списком', stack: 'Стек:', projects: 'Проєкти:', business: 'Бізнес-задачі', prev: '← Назад', next: 'Далі →', langToggle: 'EN', langAria: 'Switch to English' },
+      en: { stepper: 'Stepper', list: 'List', stack: 'Stack:', projects: 'Projects:', business: 'Business tasks', prev: '← Back', next: 'Next →', langToggle: 'УКР', langAria: 'Переключити на українську' },
+    };
+
+    // ====================== МОВА ======================
+    let lang = localStorage.getItem('lang') || 'uk';
+    const getStages = () => (lang === 'en' ? stagesEn : stagesUk);
+    const getSummary = () => (lang === 'en' ? summaryEn : summaryUk);
+    const t = () => ui[lang];
+
+    // ====================== РЕНДЕР ======================
+    const liList = (items) => items.map(i => `<li>${i}</li>`).join('');
+
+    const blockHTML = (b) => `
+      <div class="block">
+        <div class="block-title"><span class="block-icon">${b.icon}</span>${b.title}</div>
+        <ul>${liList(b.items)}</ul>
+      </div>`;
+
+    const businessTasksHTML = (items) => !items?.length ? '' : `
+      <div class="business-tasks">
+        <div class="business-tasks-title"><span>💼</span>${t().business}</div>
+        <ul>${liList(items)}</ul>
+      </div>`;
+
+    const stageInner = (s) => `
+      <header class="stage-header">
+        <h2 class="stage-title">${s.title}</h2>
+        <div class="stage-meta">${s.dates}</div>
+        <div class="stage-meta">${s.sp}</div>
+        <div class="stack">${t().stack} ${s.stack}</div>
+      </header>
+      ${s.blocks.map(blockHTML).join('')}
+      ${businessTasksHTML(s.businessTasks)}
+      <div class="projects">🗂 ${t().projects} ${s.projects}</div>`;
+
+    const summaryCardHTML = (c) => `
+      <div class="summary-card">
+        <div class="summary-card-title"><span class="summary-icon">${c.icon}</span>${c.title}</div>
+        <ul>${liList(c.items)}</ul>
+      </div>`;
+
+    const summaryInner = (sum) => `
+      <div class="summary-intro">
+        <h2>${sum.intro.title}</h2>
+        <p>${sum.intro.text}</p>
+      </div>
+      <div class="summary-grid">${sum.cards.map(summaryCardHTML).join('')}</div>
+      <div class="summary-projects">
+        <div class="summary-card-title"><span class="summary-icon">${sum.projects.icon}</span>${sum.projects.title}</div>
+        <p>${sum.projects.text}</p>
+      </div>`;
+
+    function renderList() {
+      const stagesHTML = getStages().map(s => `<section class="stage">${stageInner(s)}</section>`).join('');
+      const summaryHTML = `<section class="summary-section" id="summary-source">${summaryInner(getSummary())}</section>`;
+      document.getElementById('view-list').innerHTML = stagesHTML + summaryHTML;
+    }
+
+    function renderStepperProgress() {
+      const items = [...getStages(), getSummary()].map((s, i) =>
+        `<div class="step-dot${i === currentStep ? ' is-active' : ''}" data-step="${i}">${s.step}</div>`
+      ).join('');
+      document.getElementById('stepper-progress').innerHTML = items;
+    }
+
+    function renderStepperStages() {
+      const stageDivs = getStages().map((s, i) =>
+        `<div class="stepper-stage" data-step="${i}">${stageInner(s)}</div>`
+      ).join('');
+      const summaryDiv = `<div class="stepper-stage" data-step="${getStages().length}">${summaryInner(getSummary())}</div>`;
+      document.getElementById('stepper-stages').innerHTML = stageDivs + summaryDiv;
+    }
+
+    // ====================== СТАН UI ======================
+    const lastStep = stagesUk.length; // 5 — індекс кроку «Загальний досвід»
+    let currentStep = 0;
+    let stepperReady = false;
+
+    function initStepper() {
+      if (stepperReady) return;
+      renderStepperProgress();
+      renderStepperStages();
+      bindStepperHandlers();
+      stepperReady = true;
+      updateStepper();
+    }
+
+    function updateStepper() {
+      document.querySelectorAll('#stepper-progress .step-dot').forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === currentStep);
+        dot.classList.toggle('is-done', i < currentStep);
+      });
+      document.querySelectorAll('#stepper-stages .stepper-stage').forEach((s, i) => {
+        s.classList.toggle('is-active', i === currentStep);
+      });
+      document.getElementById('stepper-prev').disabled = currentStep === 0;
+      document.getElementById('stepper-next').disabled = currentStep === lastStep;
+    }
+
+    function bindStepperHandlers() {
+      document.querySelectorAll('#stepper-progress .step-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          currentStep = parseInt(dot.dataset.step, 10);
+          updateStepper();
+        });
+      });
+    }
+
+    document.getElementById('stepper-prev').addEventListener('click', () => {
+      if (currentStep > 0) { currentStep--; updateStepper(); }
+    });
+    document.getElementById('stepper-next').addEventListener('click', () => {
+      if (currentStep < lastStep) { currentStep++; updateStepper(); }
+    });
+
+    // Tabs
+    const tabs = document.querySelectorAll('.tab');
+    const views = document.querySelectorAll('.view');
+
+    function activateView(name) {
+      tabs.forEach(t => t.classList.toggle('is-active', t.dataset.view === name));
+      views.forEach(v => v.classList.toggle('is-active', v.id === `view-${name}`));
+      history.replaceState(null, '', `#${name}`);
+      if (name === 'stepper') initStepper();
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => activateView(tab.dataset.view));
+    });
+
+    // ====================== ТЕМА ======================
+    const themeToggle = document.getElementById('theme-toggle');
+
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      syncThemeIcon();
+    });
+
+    // Реагуємо на зміну системної теми, поки користувач не вибрав вручну
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (localStorage.getItem('theme')) return;
+      document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+      syncThemeIcon();
+    });
+
+    syncThemeIcon();
+
+    // ====================== МОВА — UI ======================
+    const langToggle = document.getElementById('lang-toggle');
+    const tabStepper = document.querySelector('.tab[data-view="stepper"]');
+    const tabList = document.querySelector('.tab[data-view="list"]');
+
+    function applyLangUI() {
+      document.documentElement.setAttribute('lang', lang);
+      tabStepper.textContent = t().stepper;
+      tabList.textContent = t().list;
+      document.getElementById('stepper-prev').textContent = t().prev;
+      document.getElementById('stepper-next').textContent = t().next;
+      langToggle.textContent = t().langToggle;
+      langToggle.setAttribute('aria-label', t().langAria);
+      langToggle.setAttribute('title', t().langAria);
+    }
+
+    function rerenderContent() {
+      renderList();
+      if (stepperReady) {
+        renderStepperProgress();
+        renderStepperStages();
+        bindStepperHandlers();
+        updateStepper();
+      }
+    }
+
+    langToggle.addEventListener('click', () => {
+      lang = (lang === 'en') ? 'uk' : 'en';
+      localStorage.setItem('lang', lang);
+      applyLangUI();
+      rerenderContent();
+    });
+
+    // ====================== INIT ======================
+    applyLangUI();
+    renderList();
+
+    const initial = location.hash.replace('#', '');
+    if (['list', 'stepper'].includes(initial)) {
+      activateView(initial);
+    } else {
+      initStepper();
+    }
+  </script>
+
+</body>
+</html>
